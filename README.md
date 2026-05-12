@@ -14,30 +14,7 @@ Spring Boot backend application for stock trading desk.
 * Mockito
 * MapStruct
 * Record
-
----
-## Redis Cache Usage
-
-- Redis cache is configured to reduce database calls and improve response time.
-- Redis is storing data cloud server so if portfolio related API gives timeout exception then kindly use Java 26
-
-Used on:
-
-* GET `/api/v1/portfolio/{traderId}`
-* GET `/api/v1/portfolio/{traderId}/overlap`
-
-Example:
-
-```java
-@Cacheable(value = "portfolio", key = "#traderId")
-public PortfolioResponse getPortfolio(String traderId);
-
-@Cacheable(value = "overlap", key = "#traderId")
-public OverlapResponse getOverlapAnalysis(String traderId);
-```
-
-Cache data will be stored in Redis Cloud, and the cache expiry is set to 3 minutes by configuring its value in the property file.
-
+* 
 ---
 
 ## Features
@@ -124,6 +101,29 @@ Skipped security/JWT to focus on core business logic.
 ### Static Benchmark Baskets
 
 Overlap baskets are hardcoded in service for simplicity. In production these can be DB/config driven.
+
+---
+## Redis Cache Usage
+
+- Redis cache is configured to reduce database calls and improve response time.
+- Redis is storing data cloud server so if portfolio related API gives timeout exception then kindly use Java 26
+
+Used on:
+
+* GET `/api/v1/portfolio/{traderId}`
+* GET `/api/v1/portfolio/{traderId}/overlap`
+
+Example:
+
+```java
+@Cacheable(value = "portfolio", key = "#traderId")
+public PortfolioResponse getPortfolio(String traderId);
+
+@Cacheable(value = "overlap", key = "#traderId")
+public OverlapResponse getOverlapAnalysis(String traderId);
+```
+
+Cache data will be stored in Redis Cloud, and the cache expiry is set to 3 minutes by configuring its value in the property file.
 
 ---
 
