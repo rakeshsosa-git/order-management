@@ -40,7 +40,8 @@ Spring Boot backend application for stock trading desk.
 ```bash
 git clone <repo-url>
 cd order-management
-mvn clean install
+mvn clean
+mvn install
 mvn spring-boot:run
 ```
 
