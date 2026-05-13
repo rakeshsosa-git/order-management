@@ -122,8 +122,8 @@ Skipped security/JWT to focus on core business logic.
 
 ### Static Benchmark Baskets
 
-Overlap baskets are hardcoded in service for simplicity. In production these can be DB/config driven.
-
+- Overlap baskets are hardcoded in service for simplicity. In production these can be DB/config driven.
+- Added two predefined entries in the Trader table, and the Order and Portfolio tables are empty.
 ---
 
 ## Testing
